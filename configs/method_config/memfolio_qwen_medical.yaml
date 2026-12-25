@@ -1,0 +1,29 @@
+method_name: memfolio
+method_type: agentic_memory
+preset: memfolio-v1
+
+memorize_model:
+  batch: false
+  provider: openai
+  name: Qwen/Qwen3.5-9B
+  temperature: 0.0
+  max_completion_tokens: 12800
+  base_url: http://127.0.0.1:8000/v1
+
+query_model:
+  batch: false
+  provider: openai
+  name: Qwen/Qwen3.5-9B
+  temperature: 0.0
+  max_completion_tokens: 12800
+  base_url: http://127.0.0.1:8000/v1
+
+judge_model:
+  batch: false
+  provider: openrouter
+  name: anthropic/claude-sonnet-4
+  temperature: 0.0
+  max_completion_tokens: 1024
+  mcd_max_completion_tokens: 4096
+  client_max_completion_tokens: 4096
+  include_reason: false

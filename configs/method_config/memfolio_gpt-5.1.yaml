@@ -1,0 +1,39 @@
+method_name: memfolio
+method_type: agentic_memory
+preset: memfolio-v1
+
+memorize_model:
+  batch: false
+  provider: openai
+  name: openrouter/openai/gpt-5.1
+  temperature: 0.0
+  max_completion_tokens: 12800
+  service_tier: flex
+  think: false
+
+query_model:
+  batch: true
+  provider: openai
+  name: openrouter/openai/gpt-5.1
+  temperature: 0.0
+  max_completion_tokens: 25600
+  service_tier: flex
+  think: false
+
+judge_model:
+  batch: false
+  provider: openai
+  name: openrouter/anthropic/claude-sonnet-4
+  temperature: 0.0
+  max_completion_tokens: 1024
+  mcd_max_completion_tokens: 4096
+  client_max_completion_tokens: 4096
+  think: false
+  include_reason: false
+
+build_config:
+  max_state_claims_per_episode: 20
+  extraction_policy_mode: atomic
+  update_prompt_projection: compact
+  update_max_tokens: 1024
+  state_current_candidate_top_k: 1

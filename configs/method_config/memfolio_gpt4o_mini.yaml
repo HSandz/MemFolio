@@ -1,0 +1,34 @@
+method_name: memfolio
+method_type: agentic_memory
+preset: memfolio-v1
+
+memorize_model:
+  batch: false
+  provider: openai
+  name: openrouter/openai/gpt-4o-mini
+  temperature: 0.0
+  max_completion_tokens: 12800
+
+query_model:
+  batch: false
+  provider: openai
+  name: openrouter/openai/gpt-4o-mini
+  temperature: 0.0
+  max_completion_tokens: 12800
+
+judge_model:
+  batch: false
+  provider: openai
+  name: openrouter/openai/gpt-4o-mini
+  temperature: 0.0
+  max_completion_tokens: 512
+  mcd_max_completion_tokens: 2048
+  client_max_completion_tokens: 2048
+  include_reason: false
+
+build_config:
+  max_state_claims_per_episode: 20
+  extraction_policy_mode: atomic
+  update_prompt_projection: compact
+  update_max_tokens: 1024
+  state_current_candidate_top_k: 1

@@ -1,0 +1,47 @@
+dataset_name: "medmemorybench"
+description: "Efficient Mode, 20 English personas, 1,939 questions."
+language: "en"  # zh / en
+
+data:
+  root_dir: "data/medmemorybench_en_1939"
+  sessions_pattern: "persona_{id}/eval/generated_dialogues.json"
+  queries_pattern: "persona_{id}/eval/generated_queries.json"
+
+evaluation:
+  prompt_protocol: "type_aware" # neutral / type_aware
+  persona_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+  evaluation_interval: 10
+  evidence_budget_tokens: 8192
+  inject_noise: false
+
+query_types:
+  - name: "entity_exact_match"
+    abbr: "EEM"
+    metric: "string_contain"
+    description: "Entity exact match using string containment"
+
+  - name: "temporal_localization"
+    abbr: "TLA"
+    metric: "llm_judge"
+    description: "Temporal localization"
+
+  - name: "state_update"
+    abbr: "SUA"
+    metric: "llm_judge"
+    description: "State update"
+
+  - name: "multiple_choice"
+    abbr: "MQ"
+    metric: "option_match"
+    description: "Multiple choice exact option match"
+
+  - name: "inference_generation"
+    abbr: "IG"
+    metric: "llm_judge"
+    description: "Inference generation"
+
+  - name: "multi_hop_clinical_deduction"
+    abbr: "MCD"
+    metric: "llm_judge_mcd"
+    description: "Multi-hop clinical deduction"

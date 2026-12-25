@@ -1,0 +1,43 @@
+dataset_name: "locomo"
+description: "LoCoMo - canonical shared-reader evaluation (ACL 2024)"
+language: "en"
+
+data:
+  root_dir: "data/locomo/data"
+  data_file: "locomo10.json"
+
+evaluation:
+  locomo_protocol: "official_shared_reader"
+  primary_categories: [1, 2, 3, 4]
+  include_images: true
+
+query_types:
+  - name: "single_hop"
+    category: 4
+    abbr: "SH"
+    metric: "locomo_f1"
+    description: "Single-hop factual retrieval"
+
+  - name: "multi_hop"
+    category: 1
+    abbr: "MH"
+    metric: "locomo_f1"
+    description: "Multi-hop information integration"
+
+  - name: "temporal"
+    category: 2
+    abbr: "TMP"
+    metric: "locomo_f1"
+    description: "Temporal reasoning"
+
+  - name: "open_domain"
+    category: 3
+    abbr: "OD"
+    metric: "locomo_f1"
+    description: "Open-domain reasoning"
+
+  - name: "adversarial"
+    category: 5
+    abbr: "ADV"
+    metric: "locomo_adversarial"
+    description: "Adversarial questions"
